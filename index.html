@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frog pals</title>
+<meta name="claude:search" content="A retro pixel-art 2D role-playing game about frogs, written in short, easy words for early readers around age 6. Pick a hero, Elsie or Henry, then walk through tall grass, meet frogs, take turns in gentle battles, solve easy adding questions to make 12 frog pals and win 3 stars to meet the Frog King. It looks like a green handheld game console shaped like a frog. Also a monster-collecting game, creature catcher or kids reading game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Pixelify+Sans:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17322b;--paper:#fdfbe6;--skin:#79c943;--dark:#3f8f2f;--lite:#a9e36b;--pink:#ff5d8a;--pond:#127a80}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--pond);color:var(--ink);font:400 18px/1.25 Andika,'Trebuchet MS',sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{height:100%;display:grid;place-items:center;padding:8px;background:
+ radial-gradient(ellipse 90px 40px at 8% 12%,#2f9d5b 98%,transparent),
+ radial-gradient(ellipse 130px 56px at 96% 30%,#26905a 98%,transparent),
+ radial-gradient(ellipse 150px 60px at 2% 84%,#26905a 98%,transparent),
+ radial-gradient(ellipse 100px 44px at 92% 95%,#2f9d5b 98%,transparent),
+ linear-gradient(#1b979a,#0d5a68)}
+#pet{--w:min(100vw - 48px,(100dvh - 330px)*1.1,620px);position:relative;margin-top:44px;padding:20px 14px 14px;width:calc(var(--w) + 28px);background:var(--skin);border-radius:44px 44px 60px 60px;box-shadow:inset 0 5px 0 var(--lite),inset 0 -10px 0 var(--dark),0 10px 0 #0a4450}
+.eye{position:absolute;top:-38px;width:74px;height:66px;border-radius:50% 50% 30% 30%;background:var(--skin);box-shadow:inset 0 5px 0 var(--lite);z-index:0}
+.eye:first-child{left:11%}.eye:nth-child(2){right:11%}
+.eye::before{content:"";position:absolute;inset:11px 14px 13px;background:#fff;border-radius:50%}
+.eye i{position:absolute;left:28px;top:20px;width:18px;height:22px;border-radius:50%;background:var(--ink);transform:translate(var(--ex,0),var(--ey,0));transition:transform .15s}
+.eye i::after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#fff}
+#screen{position:relative;z-index:1;width:var(--w);aspect-ratio:11/10;border-radius:12px;overflow:hidden;container-type:inline-size;background:#17322b;box-shadow:0 0 0 7px var(--ink)}
+#cv{width:100%;height:100%;display:block;image-rendering:pixelated}
+#screen>div{position:absolute;font-size:clamp(17px,5.7cqw,30px)}
+</style>
+<main>
+<div id="pet">
+<div class="eye"><i></i></div><div class="eye"><i></i></div>
+<style>
+#box{left:0;right:0;bottom:0;height:37%;background:var(--paper);border-top:4px solid var(--ink);padding:2.2cqw 3cqw;cursor:pointer}
+#txt{margin:0;padding-right:16px}
+#next{position:absolute;right:12px;bottom:8px;width:0;height:0;border:9px solid transparent;border-top:12px solid var(--pink);border-bottom:0;animation:bob .7s infinite alternate}
+@keyframes bob{to{transform:translateY(5px)}}
+#opts{left:0;right:0;bottom:0;height:37%;background:var(--ink);display:grid;gap:5px;padding:6px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+#opts button{background:var(--paper);border-radius:8px;padding:2px;display:flex;align-items:center;justify-content:center;gap:.3em;font-size:.94em;line-height:1}
+#opts button.sel{background:#ffd84a;box-shadow:inset 0 0 0 3px var(--pink)}
+#opts.tall{height:auto;top:auto;grid-auto-rows:auto}
+#opts canvas{width:15cqw;image-rendering:pixelated}
+#opts.sum{height:54%;grid-template-rows:auto;grid-auto-rows:minmax(44px,1fr)}#opts.sum button{font-size:1.7em;font-weight:700}
+.q{grid-column:1/-1;display:flex;justify-content:center;align-items:flex-start;gap:.35em;color:#fff;font-size:2em;font-weight:700;line-height:1.1;padding-top:2px}
+.q span{text-align:center}.q em{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;gap:3px;min-height:27px;align-content:start}
+.q i{width:12px;height:12px;border-radius:50%;background:#ffd84a}
+#opts.pick button{flex-direction:column}#opts.pick{height:50%}
+.dot{flex:none;width:.72em;height:.72em;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
+.rain{background:#3f9cf0}.sun{background:#ffc928}.mud{background:#a8673a}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:1cqw 2cqw;width:46cqw;font-size:clamp(14px,4.7cqw,25px)!important;line-height:1.15}
+.card b{display:flex;gap:.35em;align-items:center;font-weight:700}.card b span:last-child{margin-left:auto}
+#foe{left:2cqw;top:2cqw}#me{right:2cqw;bottom:39%}
+.hp{display:flex;flex-wrap:wrap;gap:1px;margin-top:2px}
+.hp svg{width:5.6cqw;height:5cqw;fill:#cfd2b8}.hp .on{fill:var(--pink)}
+#stars{right:2cqw;top:2cqw;display:flex;gap:1px;background:#17322bcc;border-radius:8px;padding:3px 6px}
+#stars svg{width:7cqw;height:7cqw;fill:#567}#stars .on{fill:#ffd84a}
+#book{inset:0;background:var(--paper);overflow-y:auto;padding:3cqw;font-size:clamp(15px,4.7cqw,24px)!important}
+#book h2{margin:0 0 .2em;font-size:1.3em;line-height:1.1}#book p{margin:0 0 .5em}
+#beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:.5em;text-align:center;font-size:.85em;line-height:1.15}
+#beats div{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:4px 2px}
+#beats span{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:2px}
+#beats .dot{width:1.5em;height:1.5em}#beats b{border:.45em solid transparent;border-left:.65em solid var(--pink);border-right:0}
+#grid .dot{margin-right:.25em;vertical-align:-.04em}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#grid button{background:#dff0b8;border-radius:8px;padding:3px 0 5px;line-height:1.05;border:3px solid transparent}
+#grid button.sel{border-color:var(--pink)}#grid button.lead{background:#ffd84a}
+#grid canvas{width:88%;display:block;margin:auto;image-rendering:pixelated}
+#grid .no{background:#e6e4cc}#grid .no canvas{filter:brightness(0);opacity:.28}
+#grid small{font-size:.82em;display:block}
+#title{inset:0 0 auto;text-align:center;padding-top:5cqw;color:#fff;font-size:17cqw!important;font-family:'Pixelify Sans',Andika,sans-serif;font-weight:700;line-height:.9;text-shadow:0 1.2cqw 0 var(--ink)}
+</style>
+<div id="screen" role="application" aria-label="Frog pals game">
+<canvas id="cv" width="176" height="160"></canvas>
+<div id="title">Frog pals</div>
+<div id="stars" hidden></div>
+<div id="foe" class="card" hidden></div><div id="me" class="card" hidden></div>
+<div id="box" hidden><p id="txt" aria-live="polite"></p><span id="next"></span></div>
+<div id="opts" hidden></div>
+<div id="book" hidden><h2 id="bh"></h2><p id="bp"></p><div id="beats"><div><span><i class="dot rain"></i><b></b><i class="dot mud"></i></span>Rain beats mud</div><div><span><i class="dot mud"></i><b></b><i class="dot sun"></i></span>Mud beats sun</div><div><span><i class="dot sun"></i><b></b><i class="dot rain"></i></span>Sun beats rain</div></div><div id="grid"></div></div>
+</div>
+<style>
+#pad{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;padding:18px 4px 4px}
+#dpad{width:146px;height:146px;position:relative;touch-action:none;cursor:pointer}
+#dpad::before,#dpad::after{content:"";position:absolute;background:var(--ink);border-radius:12px;box-shadow:0 5px 0 #0c1f1a}
+#dpad::before{inset:0 48px}#dpad::after{inset:48px 0}
+#dpad i{position:absolute;z-index:1;border:10px solid transparent;opacity:.8}
+#dpad i:nth-child(1){left:63px;top:6px;border-bottom-color:#fff}#dpad i:nth-child(2){left:63px;bottom:6px;border-top-color:#fff}
+#dpad i:nth-child(3){left:6px;top:63px;border-right-color:#fff}#dpad i:nth-child(4){right:6px;top:63px;border-left-color:#fff}
+#dpad i.on{opacity:1;filter:drop-shadow(0 0 0 #ffd84a);border-width:13px;margin:-3px}
+#ab{display:flex;gap:10px;align-items:center}
+#ab button{border-radius:50%;color:#fff;font-weight:700}
+#ab button:active{transform:translateY(5px);box-shadow:none}
+#b{width:68px;height:68px;background:#127a80;box-shadow:0 6px 0 #0a4450;font-size:17px;margin-top:44px}
+#a{width:84px;height:84px;background:#d92f62;box-shadow:0 6px 0 #8c1a3d;font-size:27px;margin-bottom:28px}
+#small{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 0 8px}
+#small button{background:var(--dark);color:#fff;border-radius:22px;min-height:44px;padding:0 12px;font-size:16px;background:#2c6b22}
+#small button:disabled{opacity:.45;cursor:default}
+#opts small{font-size:.8em}
+#title.ask{font-family:Andika,'Trebuchet MS',sans-serif;line-height:1.1;font-size:12cqw!important;padding-top:4cqw}
+#small button[aria-pressed=true]{background:var(--ink);color:#ffd84a}
+@media(min-width:700px) and (max-height:760px),(orientation:landscape) and (max-height:600px){
+#pet{--w:min(100vw - 400px,(100dvh - 118px)*1.1);width:auto;display:grid;grid-template-columns:auto auto auto;gap:0 18px;align-items:center;margin-top:36px;padding:16px 18px}
+#pad{display:contents}#dpad{grid-column:1;grid-row:1}#screen{grid-column:2;grid-row:1/3}#ab{grid-column:3;grid-row:1;flex-direction:column-reverse}#ab button{margin:0}
+#small{grid-column:1/2;grid-row:2;flex-direction:column}}
+</style>
+<div id="pad">
+<div id="dpad" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="ab"><button id="b">Frogs</button><button id="a">OK</button></div>
+</div>
+<div id="small"><button id="snd" aria-pressed="true">Sound on</button><button id="read" aria-pressed="false">Read to me: off</button><button id="who" disabled>Switch</button></div>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d'), wait=ms=>new Promise(r=>setTimeout(r,ms)), rnd=n=>Math.floor(Math.random()*n);
+g.imageSmoothingEnabled=false;
+
+/* ---------- world ---------- */
+const MAP=[
+'TTTTTTTTTTTTTTTTTTTTTTTT',
+'TTTTTTwwwwwwwwwwwwTTTTTT',
+'TTTTwwwwwwwwwwwwwwwwTTTT',
+'TTTTwwwwwLLLLLLwwwwwTTTT',
+'TTTTwwwwwLLLLLLwwwwwTTTT',
+'TTTTwwwwwwwLLwwwwwwwTTTT',
+'TTTTTwwwwwwLLwwwwwwTTTTT',
+'TTTTTTT,...==...,TTTTTTT',
+'TTTTTTTTTTFGGFTTTTTTTTTT',
+'TT****.....==S....****TT',
+'TT*****....==....*****TT',
+'TT***wwww..==..wwww***TT',
+'TT..wwwwww.==.wwwwww..TT',
+'TT..wwwwww.==.wwwwww..TT',
+'TT...wwww..==..wwww...TT',
+'TT,........==........,TT',
+'TT****.,...==...,.****TT',
+'TT*****....==....*****TT',
+'TTTT****TTT==TTT****TTTT',
+'TT**......T==T......**TT',
+'TT***...S..==......***TT',
+'TT****..====...T..****TT',
+'TTT***..==.,...T...***TT',
+'TT.**...==..TTTT....**TT',
+'TT......======.......,TT',
+'TT,..T*****.==.****...TT',
+'TT...T*****.==.*****..TT',
+'TTTTTTTTTTTT==TTTTTTTTTT',
+'TT..........==....,...TT',
+'TT.AAAA..,..==...BBBB.TT',
+'TT.AAAA.....==...BBBB.TT',
+'TT.AAAA..======..BBBB.TT',
+'TT..===========.....,.TT',
+'TT,...S.....==....ww..TT',
+'TT..........==...wwww.TT',
+'TT..,..............ww.TT',
+'TTTTTTTTTTTTTTTTTTTTTTTT'];
+const SIGNS={'13,9':['Get 3 stars.','Then the gate will open!'],'8,20':['Look in the tall grass.','Frogs hide in it!'],'6,33':['This is Pond Town.','Go up to find frogs!']};
+const NPC=[
+{id:'mom',x:7,y:31,c:['#8a4b2a','#e2557f','#f3c79b']},
+{id:'ben',x:15,y:33,c:['#2b2b35','#f0912e','#c98d5e']},
+{id:'kit',x:14,y:25,c:['#d9822b','#4a76d8','#f3c79b'],name:'Kit',team:[['Dot',2]],hi:['I am Kit.','I like mud. Let us play!'],bye:'You are good!'},
+{id:'ana',x:10,y:20,c:['#1f1a24','#f2c230','#a9683f'],name:'Ana',team:[['Zip',2],['Gus',3]],hi:['I am Ana.','My frogs are fast!'],bye:'That was fun!'},
+{id:'max',x:13,y:12,c:['#c43c2c','#38a06b','#f0bd90'],name:'Max',team:[['Fizz',3],['Bub',4]],hi:['I am Max.','My frogs love the rain!'],bye:'You did it!'},
+{id:'king',x:11,y:3,name:'the King',team:[['King Rib',6]]}];
+const BOX=[[2,23],[2,13],[21,35]], SPRING=[19,15];
+
+/* ---------- frogs ---------- */
+const F={
+'Bub':{t:'rain',c:['#4aa3ee','#2a6fc0','#9ad6ff'],b:'#e5f6ff',e:'drop'},
+'Sunny':{t:'sun',c:['#ffc933','#dd8f16','#ffeb8f'],b:'#fff7d3',e:'rays'},
+'Plop':{t:'mud',c:['#a9704a','#744628','#d49b6c'],b:'#f1d8b4',e:'mudhat'},
+'Dot':{t:'mud',c:['#72c546','#3f8f2f','#aeea76'],b:'#f1f8c4',e:'spots'},
+'Zip':{t:'sun',c:['#ff8a3c','#cc5220','#ffbd7a'],b:'#ffeccb',e:'stripe'},
+'Pip':{t:'rain',c:['#6fdcc4','#319c8c','#b9f7e6'],b:'#f2fffa',e:'leaf'},
+'Gus':{t:'mud',c:['#8d9a4a','#5c6829','#c0cc79'],b:'#eeecbb',e:'horns'},
+'Fizz':{t:'rain',c:['#8b83ee','#554bb8','#c0bbff'],b:'#f0eeff',e:'bubbles'},
+'Rosy':{t:'sun',c:['#ff85ab','#cf4a77','#ffc0d5'],b:'#fff0f4',e:'bow'},
+'Hob':{t:'mud',c:['#8b7d86','#574b55','#bcb0b8'],b:'#ece4e4',e:'rock'},
+'Moon':{t:'rain',c:['#3d4d92','#232c60','#7687d0'],b:'#ccd5ff',e:'moon'},
+'King Rib':{t:'sun',c:['#4fae4a','#25743a','#9be07b'],b:'#fbeea2',e:'crown'}};
+const NAMES=Object.keys(F), MOVE={rain:'Splash',sun:'Shine',mud:'Mud ball'}, BEATS={rain:'mud',mud:'sun',sun:'rain'};
+const LOW=['Dot','Dot','Pip','Pip','Zip','Zip','Bub','Sunny','Plop'], HIGH=['Gus','Fizz','Rosy','Hob','Gus','Fizz','Rosy','Hob','Moon','Bub','Sunny','Plop','Pip'];
+const TOP=9, maxHp=f=>4+f.lv, mk=(n,lv)=>({n,lv,hp:4+lv,xp:0});
+
+const cache={};
+function frog(n,back){
+  const k=n+(back?1:0); if(cache[k])return cache[k];
+  const W=48,H=46,p=new Array(W*H),d=F[n],[C,D,L]=d.c,ink='#17322b';
+  const px=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)p[y*W+x]=c};
+  const ell=(cx,cy,rx,ry,c,sh)=>{for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const a=(x-cx)/rx,b=(y-cy)/ry;if(a*a+b*b<=1)px(x,y,sh?(a*.5+b>.62?D:a*.5+b<-.72?L:C):c)}};
+  const rect=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)};
+  ell(9,35,8,7,0,1);ell(39,35,8,7,0,1);ell(7,42,6,2,D);ell(41,42,6,2,D);
+  ell(14,16,7,7,0,1);ell(34,16,7,7,0,1);ell(24,30,18,13,0,1);
+  if(!back){ell(24,36,11,7,d.b);ell(17,42,4,2.4,C);ell(31,42,4,2.4,C)}
+  if(d.e==='spots'){[[12,28,3],[36,27,3],[24,21,2.5],[30,24,1.6],[8,36,2]].forEach(s=>ell(s[0],s[1],s[2],s[2],D))}
+  if(d.e==='stripe'){for(let i=-1;i<2;i++)rect(23+i*7,18+Math.abs(i)*2,3,back?18:5,D)}
+  if(d.e==='rock'){[[11,30],[37,31],[20,20],[29,21]].forEach(s=>{ell(s[0],s[1],3,2,L);rect(s[0]-2,s[1]+2,5,1,D)})}
+  if(back){rect(23,22,3,14,D);ell(16,29,2,3,L)}
+  else{
+    for(const x of [14,34]){ell(x,15,4.6,5,'#fff');ell(x+.5,16,2.6,3.4,ink);px(x-1,14,'#fff');px(x,14,'#fff')}
+    for(let x=13;x<=35;x++){const y=30-Math.pow((x-24)/11,2)*3.4;px(x,y,ink)}
+    ell(11,29,2.4,1.5,'#ff8fa8');ell(37,29,2.4,1.5,'#ff8fa8');px(22,24,D);px(26,24,D)}
+  switch(d.e){
+    case'drop':ell(24,12,3,3.5,L);rect(24,6,1,4,L);break;
+    case'rays':[[24,9],[20,12],[28,12]].forEach(s=>rect(s[0],s[1],2,6,'#ff8a1f'));break;
+    case'mudhat':ell(24,16,6,4,D);ell(24,13,3,3,D);ell(23,12,1,1,L);break;
+    case'leaf':ell(27,11,5,3,'#4fae4a');rect(23,12,2,6,'#25743a');break;
+    case'horns':[[13,5],[33,5]].forEach(s=>{rect(s[0],s[1],3,5,'#fbeec4');rect(s[0]+1,s[1]-2,1,2,'#fbeec4')});break;
+    case'bubbles':ell(5,14,3,3,'#dff4ff');ell(43,8,4,4,'#dff4ff');ell(25,7,2,2,'#dff4ff');break;
+    case'bow':ell(20,13,4,3.4,'#d92f62');ell(28,13,4,3.4,'#d92f62');rect(23,12,3,3,'#ffd84a');break;
+    case'moon':ell(24,9,5,5,'#ffe77a');ell(27,7,4,4,undefined);break;
+    case'crown':rect(16,10,17,6,'#ffd02e');[16,23,30].forEach(x=>{rect(x,5,3,6,'#ffd02e');rect(x+1,4,1,1,'#ffd02e')});rect(23,12,3,3,'#d92f62');rect(16,15,17,1,'#d08a10');break}
+  const o=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!p[y*W+x]&&((x&&p[y*W+x-1])||(x<W-1&&p[y*W+x+1])||p[(y-1)*W+x]||p[(y+1)*W+x]))o.push([x,y]);
+  o.forEach(s=>px(s[0],s[1],ink));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');
+  p.forEach((v,i)=>{if(v){q.fillStyle=v;q.fillRect(i%W,Math.floor(i/W),1,1)}});
+  return cache[k]=c}
+function pic(n){const c=document.createElement('canvas');c.width=48;c.height=46;c.getContext('2d').drawImage(frog(n),0,0);return c}
+
+let pen=g;const R=(c,x,y,w,h)=>{pen.fillStyle=c;pen.fillRect(x,y,w,h)};
+const HERO={Elsie:['#a8562a','#9a4fd0','#f3c79b'],Henry:['#5a3820','#e8553f','#f3c79b']};
+function heroPic(n){const c=document.createElement('canvas');c.width=16;c.height=20;pen=c.getContext('2d');person(0,4,1,0,HERO[n],true,n==='Elsie');pen=g;return c}
+function mini(n,x,y){ // little frog, 16x16
+  const [C,D,L]=F[n].c;
+  R('#17322b',x+2,y+5,12,9);R('#17322b',x+3,y+3,4,3);R('#17322b',x+9,y+3,4,3);R('#17322b',x+1,y+9,14,5);
+  R(C,x+3,y+6,10,7);R(D,x+2,y+10,3,3);R(D,x+11,y+10,3,3);R(L,x+4,y+6,8,1);R(C,x+4,y+4,2,2);R(C,x+10,y+4,2,2);
+  R('#fff',x+4,y+5,2,2);R('#fff',x+10,y+5,2,2);R('#17322b',x+5,y+5,1,2);R('#17322b',x+10,y+5,1,2);R(F[n].b,x+5,y+10,6,3);R('#17322b',x+6,y+9,4,1);
+  if(n==='King Rib'){R('#ffd02e',x+5,y,6,3);R('#ffd02e',x+5,y-1,1,1);R('#ffd02e',x+8,y-1,1,1);R('#ffd02e',x+10,y-1,1,1)}}
+function person(x,y,dir,step,c,hat,girl){
+  const [hair,shirt,skin]=c,k='#17322b';y-=3;
+  R('rgba(20,50,40,.25)',x+3,y+16,10,2);
+  R(k,x+3,y+1,10,9);R(k,x+4,y+9,8,8);
+  R(k,x+4,y+15-(step===1?1:0),3,3);R(k,x+9,y+15-(step===2?1:0),3,3);
+  R(hair,x+4,y+2,8,7);
+  if(dir!==0){const s=dir===2?-1:dir===3?1:0;R(skin,x+5+s,y+5,6,4);if(s<=0)R(k,x+6+(s?-1:0),y+6,1,2);if(s>=0)R(k,x+9+s,y+6,1,2)}
+  R(shirt,x+5,y+10,6,4);R(skin,x+3,y+11,2,2);R(skin,x+11,y+11,2,2);
+  if(girl){R(k,x+3,y+13,10,3);R(shirt,x+4,y+13,8,2);R('#d9a8f5',x+4,y+15,8,1); // dress and long hair
+    if(dir===0){R(k,x+3,y+8,10,5);R(hair,x+4,y+7,8,5)}
+    else{if(dir!==2){R(k,x+1,y+5,3,8);R(hair,x+2,y+5,2,7)}if(dir!==3){R(k,x+12,y+5,3,8);R(hair,x+12,y+5,2,7)}}}
+  else R('#35506e',x+5,y+14,6,2);
+  if(hat){R(k,x+2,y-1,5,5);R(k,x+9,y-1,5,5);R(k,x+3,y+1,10,3);R('#79c943',x+3,y,3,3);R('#79c943',x+10,y,3,3);R('#79c943',x+4,y+2,8,2+(dir===0?5:0));if(dir!==0){R('#fff',x+4,y,2,2);R('#fff',x+10,y,2,2);R(k,x+(dir===2?4:5),y+1,1,1);R(k,x+(dir===2?10:11),y+1,1,1)}}}
+const hash=(x,y)=>((x*73+y*151+x*y*7)%17);
+function tile(ch,x,y,wx,wy,t){
+  const h=hash(wx,wy);
+  if(ch==='w'){R('#4fb4e8',x,y,16,16);R('#8ad6f7',x+(h+Math.floor(t/400))%11,y+4,5,1);R('#8ad6f7',x+(h*3+Math.floor(t/500))%10,y+11,4,1);
+    if((MAP[wy-1]||'')[wx]!=='w'&&(MAP[wy-1]||'')[wx]!=='L'){R('#2f7fbe',x,y,16,3);R('#d9efb0',x,y,16,1)}
+    if(h===5){R('#2c8f4a',x+4,y+5,8,6);R('#5cc263',x+5,y+5,6,4);R('#ff9dc0',x+7,y+5,2,2)}return}
+  R('#98d95f',x,y,16,16);if(h<9){R('#7cc548',x+h,y+4+h%7,1,3);R('#7cc548',x+h+2,y+5+h%7,1,2)}
+  if(ch==='='){R('#efd9a0',x,y,16,16);R('#dbbf7f',x+h%12,y+3,2,1);R('#dbbf7f',x+(h*5)%13,y+11,2,1)}
+  if(ch==='L'){R('#4fb4e8',x,y,16,16);R('#b57b45',x,y+1,16,14);R('#8d5a2e',x,y+7,16,1);R('#8d5a2e',x,y+14,16,1);R('#d39a60',x,y+1,16,1);R('#d39a60',x,y+8,16,1)}
+  if(ch===','){for(const [a,b,c] of [[3,4,'#ff7fa5'],[10,9,'#fff']]){R(c,x+a-1,y+b,3,1);R(c,x+a,y+b-1,1,3);R('#ffc928',x+a,y+b,1,1)}}
+  if(ch==='*'){R('#5fb63f',x,y,16,16);for(let i=0;i<4;i++)for(let j=0;j<2;j++){const a=x+i*4,b=y+j*8;R('#2f8436',a,b+3,1,5);R('#3f9c3b',a+1,b+1,1,7);R('#a4e266',a+2,b+2,1,3);R('#2f8436',a+3,b+4,1,4)}}
+  if(ch==='T'){R('#6cb544',x+1,y+12,14,4);R('#7a4a28',x+6,y+11,4,5);R('#1d5a37',x+1,y+1,14,11);R('#1d5a37',x+3,y,10,13);R('#2f8a48',x+2,y+2,12,8);R('#4fb157',x+3,y+2,7,4);R('#8bd86a',x+4,y+2,3,2)}
+  if(ch==='F'||ch==='G'){if(ch==='G'&&S.stars.length>2){R('#efd9a0',x,y,16,16);return}R('#17322b',x,y+2,16,13);R('#c98a4c',x+1,y+3,6,11);R('#c98a4c',x+9,y+3,6,11);R('#efb878',x+1,y+3,6,1);R('#efb878',x+9,y+3,6,1);if(ch==='G')R('#ffd84a',x+5,y+6,6,5),R('#17322b',x+7,y+8,2,2)}
+  if(ch==='S'){R('#17322b',x+1,y+2,14,9);R('#efb878',x+2,y+3,12,7);R('#8d5a2e',x+4,y+5,8,1);R('#8d5a2e',x+4,y+7,6,1);R('#7a4a28',x+7,y+11,2,5)}}
+function house(x,y,c,d){
+  R('#17322b',x+2,y+16,60,32);R('#fff3d2',x+4,y+22,56,24);R('#e6d2a2',x+4,y+42,56,4);
+  R('#17322b',x,y+2,64,22);R(c,x+2,y+4,60,17);R(d,x+2,y+17,60,4);for(let i=0;i<7;i++)R(d,x+6+i*8,y+7+(i%2)*4,4,2);
+  R('#17322b',x+26,y+28,13,18);R('#a5623a',x+28,y+30,9,16);R('#ffd84a',x+34,y+38,2,2);
+  for(const a of [8,46]){R('#17322b',x+a,y+27,11,10);R('#a9e2ff',x+a+1,y+28,9,8);R('#17322b',x+a+5,y+28,1,8)}}
+
+/* ---------- state ---------- */
+const KEY='frog-pals-1';
+const fresh=()=>({hero:'',x:9,y:32,team:[],lead:0,stars:[],box:[],won:false});
+let S=fresh(), mode='title', dir=1, off=[0,0], step=0, tail={x:8,y:32}, tailOff=[0,0], sinceFight=0, moving=false;
+// one save for each hero: frog-pals-1-Elsie, frog-pals-1-Henry. The plain key is the older single save.
+const load=(h,k=h?KEY+'-'+h:KEY)=>{try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.team&&s.team.length)return s}catch(e){}return null};
+function adopt(h){const o=load();if(!o)return;h=HERO[o.hero]?o.hero:h;if(!h||load(h))return;o.hero=h;try{localStorage.setItem(KEY+'-'+h,JSON.stringify(o));localStorage.removeItem(KEY)}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY+'-'+S.hero,JSON.stringify(S))}catch(e){}};
+const lead=()=>S.team[S.lead], has=n=>S.team.some(f=>f.n===n), heal=()=>S.team.forEach(f=>f.hp=maxHp(f));
+
+/* ---------- sound ---------- */
+let AC=null, sound=true, readOn=false, song=0, beat=0;
+const TT=window.speechSynthesis;
+function tone(f,len=.08,type='square',v=.05,at=0,to){if(!sound||!AC)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(a).connect(AC.destination);o.start(t);o.stop(t+len+.02)}
+const sfx={ok:()=>tone(660,.06),hop:()=>tone(240,.14,'square',.06,0,620),hit:()=>tone(200,.16,'sawtooth',.07,0,70),rib:()=>{tone(150,.09,'sawtooth',.07,0,230);tone(170,.14,'sawtooth',.07,.12,280)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.05,i*.12)),sad:()=>[392,330,262].forEach((f,i)=>tone(f,.2,'triangle',.08,i*.18))};
+const TUNE=[[392,0,494,0,587,0,494,0,440,0,523,0,392,0,0,0,330,0,392,0,494,0,440,0,392,0,330,0,294,0,0,0],[330,330,392,330,440,330,392,294,330,330,392,440,494,440,392,294]];
+setInterval(()=>{if(!AC||document.hidden||mode==='title'||(TT&&TT.speaking))return;const s=TUNE[mode==='battle'?1:0],f=s[beat++%s.length];if(f)tone(f,.16,'triangle',.035);if(beat%4===1)tone(mode==='battle'?98:131,.12,'square',.014)},190);
+function wake(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+function speak(t){if(!TT||!readOn)return;try{TT.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ \+ /g,' plus ').replace(/ = /g,' is '));u.rate=.8;u.lang='en-US';TT.speak(u)}catch(e){}}
+if(!TT)$('read').hidden=true;
+$('snd').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',sound);wake();sfx.ok()};
+$('read').onclick=e=>{readOn=!readOn;e.currentTarget.textContent='Read to me: '+(readOn?'on':'off');e.currentTarget.setAttribute('aria-pressed',readOn);if(readOn)speak($('box').hidden?'I will read to you!':$('txt').textContent);else if(TT)TT.cancel()};
+
+/* ---------- talk, choose ---------- */
+let press=null, sel=0, items=[], cols=2, back=null, openAt=0;
+function say(t){return new Promise(r=>{$('txt').textContent=t;$('box').hidden=false;$('next').hidden=false;speak(t);openAt=performance.now();
+  press=()=>{if(performance.now()-openAt<220)return;press=null;sfx.ok();$('box').hidden=true;if(TT)TT.cancel();r()}})}
+async function flash(t,ms=1100){$('txt').textContent=t;$('box').hidden=false;$('next').hidden=true;speak(t);await wait(ms);if(readOn&&TT){const s=performance.now();while(TT.speaking&&performance.now()-s<4000)await wait(80)}$('box').hidden=true}
+async function talk(...a){for(const t of a)await say(t)}
+function mark(){items.forEach((b,i)=>b.classList.toggle('sel',i===sel));if(items[sel])items[sel].scrollIntoView({block:'nearest'});if(cols===4&&sel<4)$('book').scrollTop=0}
+$('beats').onclick=()=>speak('Rain beats mud. Mud beats sun. Sun beats rain.');
+function ask(list,c=2,cls='',head=null){return new Promise(r=>{const o=$('opts');o.replaceChildren();o.className=cls;o.style.setProperty('--c',c);cols=c;sel=0;openAt=performance.now();
+  items=list.map((l,i)=>{const b=document.createElement('button');if(l.pic)b.append(pic(l.pic));if(l.hero)b.append(heroPic(l.hero));if(l.dot){const d=document.createElement('span');d.className='dot '+l.dot;b.append(d)}b.append(l.t||l);if(l.t&&l.sub){const m=document.createElement('small');m.textContent=l.sub;b.append(m)}
+    b.onclick=()=>{if(performance.now()-openAt<220)return;items=[];press=null;o.hidden=true;sfx.ok();r(i)};o.append(b);return b});
+  if(head)o.prepend(head);
+  press=()=>items[sel]&&items[sel].click();o.hidden=false;mark()})}
+// an adding question with dots to count; easy sums (to 5) near town, bigger ones (to 10) by the big pond
+async function sum(hard){
+  const n=hard?5+rnd(6):2+rnd(4),a=1+rnd(n-1),b=n-a,picks=[n];
+  while(picks.length<3){const v=n+rnd(5)-2;if(v>0&&!picks.includes(v))picks.push(v)}
+  picks.sort((x,y)=>x-y);
+  const q=document.createElement('div');q.className='q';
+  const num=v=>`<span>${v}<em>${'<i></i>'.repeat(v)}</em></span>`;
+  q.innerHTML=num(a)+'<span>+</span>'+num(b)+'<span>=</span><span>?</span>';
+  $('me').hidden=true;speak('What is '+a+' plus '+b+'?');
+  const ok=picks[await ask(picks.map(v=>({t:String(v)})),3,'sum',q)]===n;
+  if(TT)TT.cancel();$('me').hidden=false;return{ok,a,b,n}}
+function book(head,note,can,cancel){return new Promise(r=>{$('bh').textContent=head;$('bp').textContent=note;const G=$('grid');G.replaceChildren();cols=4;sel=0;openAt=performance.now();
+  const done=v=>{items=[];press=null;back=null;$('book').hidden=true;sfx.ok();r(v)};
+  items=NAMES.map((n,i)=>{const b=document.createElement('button'),k=S.team.findIndex(f=>f.n===n),f=S.team[k];b.append(pic(n));
+    const s=document.createElement('small');if(f){const o=document.createElement('i');o.className='dot '+F[n].t;b.append(o)}b.append(f?n:'? ? ?');s.textContent=f?(f.hp?'Level '+f.lv:'Sleepy'):'Find me';b.append(s);
+    if(!f)b.className='no';if(k===S.lead&&f){b.classList.add('lead');sel=i}
+    b.onclick=()=>{if(performance.now()-openAt<220)return;if(!f||!can(f)){sel=i;mark();tone(140,.1);return}done(k)};G.append(b);return b});
+  press=()=>items[sel]&&items[sel].click();back=cancel?()=>done(-1):null;$('book').hidden=false;mark();$('book').scrollTop=0})}
+
+/* ---------- input ---------- */
+const held=[], D=[[0,-1],[0,1],[-1,0],[1,0]];
+const look=()=>{const d=held.length?D[held[held.length-1]]:[0,0];document.documentElement.style.setProperty('--ex',d[0]*6+'px');document.documentElement.style.setProperty('--ey',d[1]*6+'px');[...$('dpad').children].forEach((e,i)=>e.classList.toggle('on',held.includes(i)))};
+function down(d){if(items.length){const n=items.length;let s=sel+(d===0?-cols:d===1?cols:d===2?-1:1);if(s>=0&&s<n){sel=s;mark();tone(440,.04)}return}if(!held.includes(d))held.push(d);look()}
+function up(d){const i=held.indexOf(d);if(i>=0)held.splice(i,1);look()}
+function drop(){held.length=0;padDir=-1;look()}
+function A(){wake();if(press)press();else if(mode==='walk'&&!moving)act()}
+function B(){wake();if(back)back();else if(mode==='walk'&&!moving)menu()}
+const KEYS={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3,w:0,s:1,a:2,d:3};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k in KEYS){e.preventDefault();wake();if(!e.repeat||items.length)down(KEYS[k])}
+  else if(k==='Enter'||k===' '||k==='z'){if((k==='Enter'||k===' ')&&document.activeElement.closest&&document.activeElement.closest('#small'))return;e.preventDefault();if(!e.repeat)A()}
+  else if(k==='Escape'||k==='x'||k==='b'||k==='Backspace'){e.preventDefault();if(!e.repeat)B()}});
+addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k in KEYS)up(KEYS[k])});
+addEventListener('blur',()=>drop());addEventListener('contextmenu',e=>e.preventDefault());
+let padDir=-1;const dp=$('dpad');
+const pad=e=>{const r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<12)return;const d=Math.abs(x)>Math.abs(y)?(x<0?2:3):(y<0?0:1);if(d!==padDir){if(padDir>=0)up(padDir);padDir=d;down(d)}};
+dp.addEventListener('pointerdown',e=>{e.preventDefault();wake();try{dp.setPointerCapture(e.pointerId)}catch(x){}padDir=-1;pad(e)});
+dp.addEventListener('pointermove',e=>{if(e.buttons&&!items.length&&padDir>=0)pad(e)});
+for(const t of ['pointerup','pointercancel'])dp.addEventListener(t,()=>{if(padDir>=0)up(padDir);padDir=-1});
+$('a').onclick=e=>{A();e.currentTarget.blur()};$('b').onclick=e=>{B();e.currentTarget.blur()};$('box').onclick=()=>{wake();if(press)press()};
+$('opts').addEventListener('pointerdown',wake);
+
+/* ---------- walk ---------- */
+const at=(x,y)=>(MAP[y]||'')[x]||'T';
+const thing=(x,y)=>NPC.find(n=>n.x===x&&n.y===y)||(BOX.findIndex((b,i)=>b[0]===x&&b[1]===y&&!S.box.includes(i))+1)||(SPRING[0]===x&&SPRING[1]===y?'spring':0);
+const solid=(x,y)=>'TwFSAB'.includes(at(x,y))||(at(x,y)==='G'&&S.stars.length<3)||!!thing(x,y);
+const canTalk=(x,y)=>thing(x,y)||SIGNS[x+','+y]||(at(x,y)==='G'&&S.stars.length<3);
+function tween(ms,fn,s=performance.now()){return new Promise(r=>{const f=t=>{const k=Math.min(1,Math.max(0,(t-s)/ms));fn(k);k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+let stepN=0, stepEnd=0;
+async function go(d){
+  dir=d;const [dx,dy]=D[d],nx=S.x+dx,ny=S.y+dy;
+  if(solid(nx,ny)){if(canTalk(nx,ny)){drop();act()}return}
+  moving=true;stepN^=1;
+  const ox=S.x,oy=S.y,tx=tail.x,ty=tail.y;S.x=nx;S.y=ny;tail={x:ox,y:oy};
+  const now=performance.now(),t0=now-stepEnd<50?stepEnd:now; // carry on from the last step with no pause
+  const pose=k=>{const m=Math.round(16*(1-k));off=[-dx*m,-dy*m];tailOff=[(tx-ox)*m,(ty-oy)*m-Math.round(Math.sin(k*Math.PI)*5)];step=k>.2&&k<.8?1+stepN:0};
+  pose(Math.min(1,Math.max(0,(now-t0)/190))); // set it now, so no frame shows the hero a square ahead
+  await tween(190,pose,t0);stepEnd=t0+190;
+  off=[0,0];tailOff=[0,0];step=0;moving=false;save();sinceFight++;
+  if(at(nx,ny)==='*'&&sinceFight>3&&Math.random()<.17){drop();
+    const hi=ny<19,pool=hi?HIGH:LOW;let n=pool[rnd(pool.length)];if(has(n)&&Math.random()<.5)n=pool[rnd(pool.length)];
+    await battle([mk(n,(hi?3:1)+rnd(2))],null)}
+}
+// what to do next, from the stars still missing; y is where the hero stands (kids are listed bottom to top)
+function hint(){
+  if(S.won)return['The Frog King is your pal!'];
+  const m=NPC.filter(n=>n.team&&n.id!=='king'&&!S.stars.includes(n.id));
+  if(!m.length)return['You have 3 stars!','Go up to the gate.'];
+  return['You need '+m.length+(m.length===1?' more star.':' more stars.'),'Go '+(m[0].y<S.y?'up':'down')+' to find '+m[0].name+'.']}
+async function act(){
+  const [dx,dy]=D[dir],x=S.x+dx,y=S.y+dy,t=thing(x,y);mode='talk';drop();
+  if(SIGNS[x+','+y])await talk(...SIGNS[x+','+y]);
+  else if(at(x,y)==='G'&&S.stars.length<3)await talk('The gate is shut.','You have '+S.stars.length+(S.stars.length===1?' star.':' stars.'),...hint());
+  else if(t==='spring'){sfx.win();heal();save();await talk('Splash! What a fun pond.','Your frogs feel good!')}
+  else if(typeof t==='number'&&t){S.box.push(t-1);let f=lead();if(f.lv>=TOP)f=S.team.reduce((a,b)=>b.lv<a.lv?b:a); // first frog is at the top: feed the one with the lowest level
+    const up=f.lv<TOP;if(up){f.lv++}f.hp=maxHp(f);sfx.win();save();await talk('You got a big bug!','Yum! '+f.n+' ate it.',f.n+(up?' is now level '+f.lv+'!':' feels good!'))}
+  else if(t&&t.id==='mom'){await talk('Hi, '+S.hero+'! It is nap time.');sfx.win();heal();save();await talk('Now your frogs feel good!',S.stars.length<3?'Go up to the tall grass. Have fun!':'Go and see the Frog King!')}
+  else if(t&&t.id==='ben'){const l=[['Sun beats rain.','The sun is hot. It dries up the rain!'],['Rain beats mud.','Rain can wash the mud off!'],['Mud beats sun.','Mud can hide the sun!'],['Is your frog sleepy?','Mom can help. Go and see Mom.'],['Do you want a new pal?','Give a wild frog a snack!','Then add the numbers!']];await talk(...l[rnd(l.length)])}
+  else if(t&&t.id==='king'){
+    if(S.won)await talk('Hello, '+S.hero+', my pal!','You have '+S.team.length+' frogs. There are 12.');
+    else{await talk('Rib-bit! I am the Frog King.','You got all 3 stars! Can you beat me?');
+      if(await battle([mk('King Rib',6)],t)){S.won=true;const k=mk('King Rib',6);if(!has('King Rib'))S.team.push(k);save();mode='talk';sfx.win();
+        await talk('Wow! You did it!','The Frog King is your pal now!',S.hero+', you are the best frog pal in the land!',S.team.length<12?'Can you find all 12 frogs?':'You found all 12 frogs!')}}}
+  else if(t&&t.team){
+    if(S.stars.includes(t.id))await talk(t.bye,...hint());
+    else{await talk('Hi, '+S.hero+'!',...t.hi);if(await battle(t.team.map(a=>mk(...a)),t)){S.stars.push(t.id);save();stars();mode='talk';sfx.win();await talk('You got a star!',t.bye,...hint())}}}
+  else{mode='walk';if(S.team.length){sfx.rib();}return}
+  mode='walk';stars()}
+async function menu(){mode='talk';drop();const k=await book('My frogs: '+S.team.length+' of 12','Tap a frog. It will go first!',()=>true,true);if(k>=0){S.lead=k;save();sfx.rib()}mode='walk';stars()}
+const STAR='<path d="M8 1h2v3h2v2h5v2h-2v2h-2v2h1v5h-3v-2H7v2H4v-5h1v-2H3V8H1V6h5V4h2z"/>';
+function stars(){$('stars').hidden=mode!=='walk';$('stars').innerHTML=['kit','ana','max'].map(i=>`<svg viewBox="0 0 18 18" class="${S.stars.includes(i)?'on':''}">${STAR}</svg>`).join('')}
+
+/* ---------- battle ---------- */
+let foe=null, my=null, an={foe:{x:0,y:0,s:1},me:{x:0,y:0,s:1}}, fx=null;
+const HEART='<path d="M1 2h1V1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1z"/>';
+function card(id,f){$(id).hidden=false;$(id).innerHTML=`<b><span class="dot ${F[f.n].t}"></span><span>${f.n}</span><span>${f.lv}</span></b><div class="hp">${Array.from({length:maxHp(f)},(_,i)=>`<svg viewBox="0 0 13 12" class="${i<f.hp?'on':''}">${HEART}</svg>`).join('')}</div>`}
+const cards=()=>{card('foe',foe);card('me',my)};
+async function hit(who,move){
+  const me=who==='me',a=me?my:foe,b=me?foe:my,A1=an[who],B1=an[me?'foe':'me'],sg=me?1:-1,special=move!=='Hop';
+  await flash((me?'':'The other ')+a.n+' did '+move+'!',750);
+  sfx.hop();
+  if(special){const from=me?[42,72]:[134,34],to=me?[138,34]:[40,74];await tween(420,k=>{fx={t:F[a.n].t,x:from[0]+(to[0]-from[0])*k,y:from[1]+(to[1]-from[1])*k-Math.sin(k*3.14)*22}});fx=null}
+  else await tween(320,k=>{A1.x=sg*Math.sin(k*3.14)*60;A1.y=-sg*Math.sin(k*3.14)*22-Math.sin(k*3.14)*12});
+  if(special&&Math.random()<.12){await flash('Oh no! It did not hit.');return}
+  let n=special?2:1+rnd(2),m='';
+  if(special&&BEATS[F[a.n].t]===F[b.n].t){n=3;m='Wow! A big hit!'}else if(special&&BEATS[F[b.n].t]===F[a.n].t){n=1;m='It was a small hit.'}
+  if(a.lv>=b.lv+2)n++;
+  b.hp=Math.max(0,b.hp-n);sfx.hit();await tween(300,k=>{B1.x=Math.sin(k*25)*4*(1-k)});B1.x=0;cards();
+  if(m)await flash(m,900)}
+const sleep=async w=>{sfx.sad();await tween(500,k=>{an[w].y=k*8;an[w].s=1-k})};
+const pop=async w=>{an[w]={x:0,y:0,s:0};sfx.rib();await tween(300,k=>{an[w].s=k;an[w].y=-Math.sin(k*3.14)*14})};
+async function pickNext(){const k=await book('Pick a frog','Who will play now?',f=>f.hp>0,false);S.lead=k;my=lead()}
+async function battle(team,who){
+  mode='battle';$('stars').hidden=true;beat=0;
+  if(lead().hp<1)S.lead=S.team.findIndex(f=>f.hp>0);
+  my=lead();foe=team[0];let ti=0,won=false,over=false;an={foe:{x:0,y:0,s:0},me:{x:0,y:0,s:0}};
+  await pop('foe');card('foe',foe);await say(who?(who.id==='king'?'The King wants to play!':who.name+' has '+foe.n+'!'):'Look! It is '+foe.n+'!');
+  await pop('me');cards();await flash('Go, '+my.n+'!',700);
+  while(!over){
+    const wild=!who,ty=F[my.n].t,o=[{t:'Hop',k:'hop'},{t:MOVE[ty],dot:ty,k:'sp'}];
+    if(wild&&!has(foe.n))o.push({t:'Snack',k:'snack'});
+    if(S.team.filter(f=>f.hp>0).length>1)o.push({t:'Swap',k:'swap'});
+    if(wild)o.push({t:'Go home',k:'run'});
+    const c=o[await ask(o,o.length>4?3:2)].k;let skip=false;
+    if(c==='run'){await flash('Bye, '+foe.n+'!',900);break}
+    if(c==='hop')await hit('me','Hop');
+    if(c==='sp')await hit('me',MOVE[ty]);
+    if(c==='swap'){const k=await book('Swap frogs','Who will play now?',f=>f.hp>0&&f!==my,true);if(k<0)continue;S.lead=k;my=lead();await pop('me');cards();await flash('Go, '+my.n+'!',700)}
+    if(c==='snack'){await flash('You gave '+foe.n+' a bug.',900);await tween(500,k=>{fx={t:'bug',x:42+92*k,y:72-38*k-Math.sin(k*3.14)*25}});fx=null;
+      for(let i=0;i<2;i++){sfx.ok();await tween(330,k=>{an.foe.y=-Math.sin(k*3.14)*8})}
+      const m=await sum(foe.lv>2);
+      if(m.ok){sfx.win();await flash('Yes! '+m.a+' + '+m.b+' = '+m.n,1300);foe.hp=maxHp(foe);S.team.push(foe);save();fx={t:'love',x:138,y:12};await say('Yum! '+foe.n+' likes you!');fx=null;await say(foe.n+' is your new pal!');if(S.team.length===12)await say('You found all 12 frogs! Hooray!');break}
+      await say('Good try! '+m.a+' + '+m.b+' = '+m.n);await flash('Give a snack to try again!',1200)}
+    if(foe.hp<1){
+      await sleep('foe');await flash(foe.n+' is sleepy. You win!',1300);
+      if(my.lv>=TOP)await flash(my.n+' is at the top level!',1300);
+      else if(++my.xp>1){my.xp=0;my.lv++;my.hp=Math.min(maxHp(my),my.hp+3);cards();sfx.win();await say(my.n+' is now level '+my.lv+'!');if(my.lv>=TOP)await say('That is the top level! Hooray!')}
+      else await flash('1 more win to level up!',1300)
+      save();ti++;if(ti<team.length){foe=team[ti];await pop('foe');cards();await flash('Here is '+foe.n+'!',900);continue}
+      won=true;break}
+    await hit('foe',Math.random()<.5?'Hop':MOVE[F[foe.n].t]);
+    if(my.hp<1){await sleep('me');await flash(my.n+' is sleepy.',1100);
+      if(S.team.some(f=>f.hp>0)){await pickNext();await pop('me');cards()}
+      else{await say('All your frogs are sleepy.');await say('Time to go home for a nap.');heal();S.x=8;S.y=32;tail={x:7,y:32};dir=1;over=true;$('foe').hidden=$('me').hidden=true;mode='talk';await say('Your frogs feel good now. Try again!')}}
+  }
+  $('foe').hidden=$('me').hidden=true;sinceFight=0;mode='walk';foe=null;save();stars();return won}
+
+/* ---------- draw ---------- */
+function meadow(t){R('#9fe0f5',0,0,176,60);R('#d9f5fb',0,36,176,24);if(mode!=='title')R('#fff',(20+t/90)%210-30,10,26,5);if(mode!=='title')R('#fff',(26+t/90)%210-30,7,13,4);if(mode!=='title')R('#fff',(120+t/120)%210-30,20,22,4);
+  for(let i=0;i<9;i++){R('#66b98a',i*22-6,40-(i*7)%9,24,24)}R('#8fd35a',0,50,176,110);for(let i=0;i<40;i++)R('#76bf45',(i*47)%176,54+(i*29)%100,3,1)}
+function spr(c,a,x,y){if(a.s<=0)return;const w=48*a.s,h=46*a.s;g.drawImage(c,Math.round(x+a.x+(48-w)/2),Math.round(y+a.y+46-h),Math.round(w),Math.round(h))}
+function oval(c,x,y,w,h){for(let j=0;j<h;j++){const k=Math.sqrt(1-Math.pow((j+.5)/h*2-1,2))*w/2;R(c,Math.round(x-k),y+j,Math.round(k*2),1)}}
+function drawFx(){if(!fx)return;const {x,y,t}=fx;
+  if(t==='bug'){R('#17322b',x-4,y-3,8,7);R('#e23b3b',x-3,y-2,6,5);R('#17322b',x-1,y-2,1,5);R('#fff',x-3,y-6,3,3);R('#fff',x+1,y-6,3,3);return}
+  if(t==='love'){for(const [a,b] of [[-18,6],[0,-2],[18,6]]){R('#ff5d8a',x+a-3,y+b,3,4);R('#ff5d8a',x+a+1,y+b,3,4);R('#ff5d8a',x+a-2,y+b+3,5,2);R('#ff5d8a',x+a,y+b+5,1,1)}return}
+  const c={rain:['#2a6fc0','#8ad6f7'],sun:['#ff8a1f','#ffe45e'],mud:['#5d3820','#a8673a']}[t];oval(c[0],x,Math.round(y)-7,14,14);oval(c[1],x-1,Math.round(y)-5,8,8);R(c[0],x-14,y+3,3,3);R(c[0],x-10,y-6,2,2)}
+function draw(t){
+  $('who').disabled=mode!=='walk';
+  requestAnimationFrame(draw);
+  if(mode==='title'){meadow(t);R('#4fb4e8',0,84,176,76);for(let i=0;i<12;i++)R('#8ad6f7',(i*37+t/150)%190-10,88+(i*23)%68,8,1);
+    const list=['Bub','King Rib','Sunny'],xs=[4,64,124];for(let i=0;i<3;i++){oval('#25743a',xs[i]+24,90,54,14);oval('#4fae4a',xs[i]+24,89,50,11);const y=Math.max(0,Math.sin(t/330+i*1.3))*7;g.drawImage(frog(list[i]),xs[i],Math.round(54-y))}return}
+  if(mode==='battle'){meadow(t);oval('#5fae3a',138,46,66,16);oval('#b5ec7c',138,45,62,12);oval('#5fae3a',40,90,76,18);oval('#b5ec7c',40,89,72,14);
+    if(foe)spr(frog(foe.n),an.foe,114,10+(Math.floor(t/500)%2));if(my)spr(frog(my.n,true),an.me,16,55);drawFx();return}
+  if(mode==='walk'&&!moving&&held.length)go(held[held.length-1]);
+  const cx=Math.round(Math.max(0,Math.min(24*16-176,S.x*16+off[0]-80))),cy0=Math.round(Math.max(0,Math.min(37*16-160,S.y*16+off[1]-72)));
+  let cy=cy0;if(!$('box').hidden||!$('opts').hidden)cy+=Math.max(0,S.y*16-cy-($('opts').hidden?72:52));
+  for(let y=Math.floor(cy/16);y<=(cy+160)/16;y++)for(let x=Math.floor(cx/16);x<=(cx+176)/16;x++)tile(at(x,y),x*16-cx,y*16-cy,x,y,t);
+  house(3*16-cx,29*16-cy,'#ef5f5f','#b93a45');house(17*16-cx,29*16-cy,'#5b8fe8','#3a62b0');
+  BOX.forEach((b,i)=>{if(!S.box.includes(i)){const x=b[0]*16-cx,y=b[1]*16-cy;R('#17322b',x+1,y+3,14,11);R('#c98a4c',x+2,y+4,12,9);R('#efb878',x+2,y+4,12,3);R('#ffd84a',x+6,y+6,4,4)}});
+  {const x=SPRING[0]*16-cx,y=SPRING[1]*16-cy;oval('#17322b',x+8,y+2,16,13);oval('#ff9dc0',x+8,y+3,14,11);oval('#ffe3ef',x+8,y+5,8,6);R('#fff',x+4+(t/300|0)%3*3,y+1-(t/200|0)%3,2,2)}
+  const L=NPC.map(n=>({y:n.y*16,f:()=>n.id==='king'?mini('King Rib',n.x*16-cx,n.y*16-cy-(Math.floor(t/400)%2)):person(n.x*16-cx,n.y*16-cy,Math.abs(S.x-n.x)+Math.abs(S.y-n.y)===1?(S.y<n.y?0:S.x<n.x?2:S.x>n.x?3:1):1,0,n.c)}));
+  if(S.team.length)L.push({y:tail.y*16+tailOff[1]-.1,f:()=>mini(lead().n,Math.round(tail.x*16+tailOff[0]-cx),Math.round(tail.y*16+tailOff[1]-cy))});
+  if(S.hero)L.push({y:S.y*16+off[1],f:()=>{const x=Math.round(S.x*16+off[0]-cx),y=Math.round(S.y*16+off[1]-cy);person(x,y,dir,step,HERO[S.hero],true,S.hero==='Elsie');if(at(S.x,S.y)==='*')for(let i=0;i<5;i++){R('#2f8436',x+i*3+1,y+10,1,6);R('#8bd65a',x+i*3+2,y+11,1,5)}}});
+  L.sort((a,b)=>a.y-b.y).forEach(o=>o.f())}
+
+/* ---------- start ---------- */
+async function start(){
+  mode='title';drop();$('stars').hidden=true;$('title').hidden=false;$('title').className='';$('title').textContent='Frog pals';
+  await ask(['Play'],1);wake();adopt();
+  let old,use,h;
+  for(;;){
+    $('title').className='ask';$('title').textContent='Who are you?';speak('Who are you?');
+    const hs=['Elsie','Henry'];
+    h=hs[await ask(hs.map(n=>{const s=load(n),c=s&&s.team.length;return{t:n,hero:n,sub:s?c+(c===1?' frog':' frogs'):'New'}}),2,'pick')];
+    adopt(h);old=load(h);use=false;
+    if(!old)break;
+    $('title').textContent='Hi, '+h+'!';
+    const c=await ask(['Keep playing','New game','Go back'],1);
+    if(c===2)continue;
+    if(c===0){use=true;break}
+    $('title').textContent='New game?';speak('Start a new game? Your old frogs will go away.');
+    if(await ask(['No, keep my frogs','Yes, a new game'],1)===1)break}
+  $('title').hidden=true;dir=1;sinceFight=0;
+  if(use){S=Object.assign(fresh(),old);if(solid(S.x,S.y)){S.x=9;S.y=32}tail={x:S.x,y:S.y}}
+  else{S=fresh();S.hero=h;tail={x:8,y:32};mode='talk';await talk('Hi, '+h+'! I am Mom.','This is a big day!','You can pick a frog.');
+    const p=['Bub','Sunny','Plop'];const i=await ask(p.map(n=>({t:n,pic:n})),3,'pick');S.team=[mk(p[i],2)];S.lead=0;sfx.rib();save();
+    await talk('You have '+p[i]+'!','Go up. Look in the tall grass.','Find 3 kids and win 3 stars!')}
+  mode='walk';stars()}
+$('who').onclick=async e=>{e.currentTarget.blur();wake();while(moving)await wait(20);if(mode!=='walk')return;save();sfx.ok();start()};
+requestAnimationFrame(draw);
+start();
+}
+</script>
+</body>
+</html>
